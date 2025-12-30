@@ -1,0 +1,2 @@
+# No external dependencies required for this simple implementation
+# Python 3.7+ required for type hints

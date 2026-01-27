@@ -16,15 +16,22 @@ if TYPE_CHECKING:
 class AgentRole(str, Enum):
     """Role of an agent in the system."""
 
+    # Development agents
     ARCHITECT = "architect"
     CODER = "coder"
     QA = "qa"
     DEVOPS = "devops"
-    # Future expansion for sales/marketing
+
+    # Business agents
     SALES = "sales"
     MARKETING = "marketing"
     CONTENT = "content"
     ANALYTICS = "analytics"
+
+    # MedSpa-specific agents
+    COMPLIANCE = "compliance"  # Medical liability, disclaimers, audit trails
+    SUPPORT = "support"        # Customer service, dispute resolution, refunds
+    BUSINESS = "business"      # SLA tracking, staff notifications, onboarding
 
 
 @dataclass

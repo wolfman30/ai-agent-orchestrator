@@ -9,6 +9,7 @@ from .architect import ArchitectAgent
 from .coder import CoderAgent
 from .devops import DevOpsAgent
 from .qa import QAAgent
+from .medspa import ComplianceAgent, SupportAgent, BusinessAgent
 
 if TYPE_CHECKING:
     from ..llm import LLMClient
@@ -26,6 +27,7 @@ class AgentRegistry:
         llm_client: "LLMClient",
         context_manager=None,
         collaboration_channel=None,
+        include_medspa_agents: bool = True,
     ):
         """
         Initialize the agent registry with all agent types.
@@ -34,6 +36,7 @@ class AgentRegistry:
             llm_client: LLM client for agent completions.
             context_manager: Optional shared context manager.
             collaboration_channel: Optional collaboration channel.
+            include_medspa_agents: Whether to include MedSpa-specific agents.
         """
         self._agents: dict[AgentRole, BaseAgent] = {}
         self._llm_client = llm_client
@@ -53,6 +56,18 @@ class AgentRegistry:
         self._register_agent(
             DevOpsAgent(llm_client, context_manager, collaboration_channel)
         )
+
+        # Initialize MedSpa-specific agents
+        if include_medspa_agents:
+            self._register_agent(
+                ComplianceAgent(llm_client, context_manager, collaboration_channel)
+            )
+            self._register_agent(
+                SupportAgent(llm_client, context_manager, collaboration_channel)
+            )
+            self._register_agent(
+                BusinessAgent(llm_client, context_manager, collaboration_channel)
+            )
 
     def _register_agent(self, agent: BaseAgent) -> None:
         """Register an agent in the registry."""
